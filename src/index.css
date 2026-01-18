@@ -1,0 +1,353 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes wave-animation {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(15deg);
+    }
+
+    50% {
+        transform: rotate(-5deg);
+    }
+
+    75% {
+        transform: rotate(5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.animate-wave:hover {
+    animation: wave-animation 1s ease-in-out infinite;
+    cursor: pointer;
+}
+
+/* ============================================
+   QUEST LOG - NEON ROGUE/RPG THEME
+   ============================================ */
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #0f0f1a 100%);
+    background-attachment: fixed;
+    color: #e2e8f0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Animated Background Pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ============================================
+   GLASSMORPHISM PANEL
+   ============================================ */
+.glass-panel {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.3),
+        0 2px 4px -2px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-light {
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================
+   CUSTOM ANIMATIONS
+   ============================================ */
+
+/* Shimmer effect for XP Bar */
+@keyframes shimmer {
+    0% {
+        transform: translateX(-150%) skewX(-12deg);
+    }
+
+    100% {
+        transform: translateX(150%) skewX(-12deg);
+    }
+}
+
+.animate-shimmer {
+    animation: shimmer 2.5s infinite linear;
+}
+
+/* Floating animation */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse glow for important elements */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(139, 92, 246, 0.8), 0 0 60px rgba(139, 92, 246, 0.4);
+    }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Gradient text utility */
+.text-gradient {
+    background: linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #f472b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Neon border effect */
+.neon-border {
+    border: 1px solid transparent;
+    background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)) padding-box,
+        linear-gradient(135deg, #8b5cf6, #ec4899, #3b82f6) border-box;
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+.btn-primary {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8b5cf6, #7c3aed);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #a78bfa, #8b5cf6);
+}
+
+/* ============================================
+   SELECTION STYLING
+   ============================================ */
+::selection {
+    background: rgba(139, 92, 246, 0.4);
+    color: white;
+}
+
+/* ============================================
+   STREAK FIRE ANIMATION
+   ============================================ */
+@keyframes fire-flicker {
+
+    0%,
+    100% {
+        transform: scale(1) rotate(-2deg);
+        filter: brightness(1);
+    }
+
+    25% {
+        transform: scale(1.1) rotate(2deg);
+        filter: brightness(1.2);
+    }
+
+    50% {
+        transform: scale(0.95) rotate(-1deg);
+        filter: brightness(0.9);
+    }
+
+    75% {
+        transform: scale(1.05) rotate(1deg);
+        filter: brightness(1.1);
+    }
+}
+
+.animate-fire {
+    animation: fire-flicker 0.5s ease-in-out infinite;
+}
+
+/* ============================================
+   ACHIEVEMENT UNLOCK ANIMATION
+   ============================================ */
+@keyframes achievement-pop {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.2) rotate(10deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.animate-achievement {
+    animation: achievement-pop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE STYLES
+   ============================================ */
+
+/* Mobile-first breakpoints */
+@media (max-width: 640px) {
+    body {
+        font-size: 14px;
+    }
+
+    .glass-panel {
+        padding: 1rem;
+    }
+
+    /* Header adjustments */
+    header h1 {
+        font-size: 1.75rem !important;
+    }
+
+    /* XP Bar mobile */
+    .max-w-lg {
+        max-width: 100%;
+        padding-left: 3.5rem;
+    }
+
+    /* Stats display */
+    .flex.gap-4.justify-center {
+        gap: 0.5rem;
+    }
+
+    .flex.gap-4.justify-center>div {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    /* Quest cards */
+    .p-5 {
+        padding: 1rem;
+    }
+
+    .text-lg {
+        font-size: 1rem;
+    }
+
+    /* Form input */
+    input[type="text"] {
+        padding: 0.75rem;
+        font-size: 1rem;
+    }
+
+    /* Difficulty buttons */
+    .flex.gap-2.mt-3 {
+        flex-wrap: wrap;
+    }
+}
+
+/* Tablets */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .max-w-2xl {
+        max-width: 90%;
+    }
+}
+
+/* Touch-friendly buttons */
+@media (hover: none) and (pointer: coarse) {
+    button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Show delete button always on touch devices */
+    .group-hover\:opacity-100 {
+        opacity: 0.6;
+    }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+    .animate-shimmer,
+    .animate-float,
+    .animate-pulse,
+    .animate-pulse-glow,
+    .animate-fire,
+    .animate-achievement {
+        animation: none;
+    }
+
+    * {
+        transition-duration: 0.01ms !important;
+    }
+}
